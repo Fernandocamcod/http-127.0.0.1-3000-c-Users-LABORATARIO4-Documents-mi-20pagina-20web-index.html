@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regeneración Humana - Biología Viva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comfortaa', cursive;
+      color: #18b880;
+      background: radial-gradient(circle at center, #002a34 0%, #000f10 100%);
+      overflow-x: hidden;
+    }
+
+    /* PRESENTACIÓN */
+    #presentacion, #final {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: url('https://cdn.pixabay.com/photo/2016/11/29/03/52/microscope-1869842_1280.jpg') center/cover no-repeat;
+    }
+
+    #final {
+      background: url('https://cdn.pixabay.com/photo/2016/05/05/02/37/dna-1370607_1280.jpg') center/cover no-repeat;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 30, 40, 0.7);
+      backdrop-filter: blur(6px);
+    }
+
+    .contenido {
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      animation: fadeIn 2s ease;
+    }
+
+    .titulo {
+      font-size: 3.5em;
+      color: #6affd4;
+      text-shadow: 0 0 30px #00ffcc, 0 0 60px #33ccff;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .sub {
+      font-size: 1.3em;
+      color: #caffea;
+      margin: 20px 0;
+    }
+
+    #iniciar, button, .next {
+      margin-top: 30px;
+      padding: 15px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(90deg, #00ffc6, #0077ff);
+      color: #01212b;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 25px #00ffcc;
+      transition: all 0.4s ease;
+    }
+
+    #iniciar:hover, button:hover, .next:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 50px #00ffcc;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #021a22 0%, #001519 100%);
+      text-align: center;
+      padding: 60px 40px;
+      animation: fadeIn 1.5s ease;
+      background-image: url('https://cdn.pixabay.com/photo/2020/02/14/12/09/dna-4847510_1280.jpg');
+      background-size: cover;
+      background-blend-mode: multiply;
+    }
+
+    .slide h1 {
+      font-size: 3em;
+      color: #78ffd6;
+      text-shadow: 0 0 25px #00ffcc;
+      margin-bottom: 20px;
+    }
+
+    .slide p {
+      font-size: 1.4em;
+      max-width: 800px;
+      line-height: 1.6;
+      color: #dbfff7;
+    }
+
+    ul {
+      list-style: none;
+      margin: 20px 0;
+      padding: 0;
+      max-width: 600px;
+      text-align: left;
+    }
+
+    ul li {
+      margin: 10px 0;
+      padding-left: 15px;
+      border-left: 3px solid #00ffcc;
+      transition: transform 0.3s;
+    }
+
+    ul li:hover {
+      transform: translateX(10px);
+      color: #8effff;
+    }
+
+    #quiz h3 {
+      font-size: 1.8em;
+      color: #80c4bf;
+    }
+
+    #quiz button {
+      background: rgba(0, 255, 204, 0.2);
+      border: 2px solid #00ffcc;
+      color: #e3fff5;
+      margin: 10px;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-size: 1em;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    #quiz button:hover {
+      background: #00ffcc;
+      color: #002a34;
+      transform: scale(1.05);
+    }
+
+    #resultado {
+      font-size: 1.3em;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #a2ffe6;
+    }
+
+    #final .contenido h1 {
+      color: #7affd9;
+      text-shadow: 0 0 25px #00ffcc;
+    }
+
+    #final p {
+      color: #d8fff0;
+      font-size: 1.3em;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Presentación -->
+  <section id="presentacion">
+    <div class="overlay"></div>
+    <div class="contenido">
+      <h1 class="titulo">Regeneración del Cuerpo Humano</h1>
+      <p class="sub">Explora cómo la biología y la ciencia moderna se unen para entender el poder regenerativo del cuerpo humano.</p>
+      <button id="iniciar">Comenzar Exploración</button>
+    </div>
+  </section>
+
+  <!-- Diapositiva 1 -->
+  <section class="slide" id="slide1" style="display:none">
+    <h1>La Regeneración Celular</h1>
+    <p>
+      El cuerpo humano posee la capacidad natural de regenerar tejidos. La piel y el hígado pueden repararse fácilmente, 
+      pero otros tejidos como el corazón o el sistema nervioso tienen regeneración limitada.
+      Gracias a la medicina regenerativa, hoy se exploran terapias con células madre, ingeniería tisular y factores moleculares
+      que estimulan el crecimiento y reparación de órganos.
+    </p>
+    <ul>
+      <li>Homeostasis y regeneración reparativa.</li>
+      <li>Células madre pluripotentes.</li>
+      <li>Terapias génicas regenerativas.</li>
+      <li>Aplicaciones médicas en órganos vitales.</li>
+    </ul>
+    <button class="next" data-next="slide2">Siguiente</button>
+  </section>
+
+  <!-- Diapositiva 2 -->
+  <section class="slide" id="slide2" style="display:none">
+    <h1>Sistemas del Cuerpo Humano</h1>
+    <p>
+      El cuerpo humano es un conjunto de sistemas que trabajan en armonía. Cada uno cumple funciones vitales que permiten el equilibrio interno.
+    </p>
+    <ul>
+      <li><b>Circulatorio:</b> transporta sangre, oxígeno y nutrientes.</li>
+      <li><b>Respiratorio:</b> permite el intercambio de gases con el entorno.</li>
+      <li><b>Digestivo:</b> transforma los alimentos en energía.</li>
+      <li><b>Nervioso:</b> controla los movimientos y pensamientos.</li>
+      <li><b>Óseo-Muscular:</b> da soporte y movimiento al cuerpo.</li>
+    </ul>
+    <button class="next" data-next="slide3">Ir al Juego Biológico</button>
+  </section>
+
+  <!-- Diapositiva 3 -->
+  <section class="slide" id="slide3" style="display:none">
+    <h1>Juego Biológico</h1>
+    <div id="quiz"></div>
+    <button id="siguiente">Siguiente Pregunta</button>
+    <p id="resultado"></p>
+  </section>
+
+  <!-- Diapositiva Final -->
+  <section id="final" style="display:none">
+    <div class="overlay"></div>
+    <div class="contenido">
+      <h1>¡Gracias por participar en Biología Viva!</h1>
+      <p>
+        La regeneración humana nos enseña que el cuerpo tiene un poder asombroso de renovación.
+        Cada célula, cada tejido, cumple un papel en mantenernos vivos y sanos.
+        La ciencia sigue avanzando para imitar y potenciar esos procesos naturales.
+        <br><br>
+        🌿 <b>Conclusión:</b> Comprender la regeneración es entender la vida misma.  
+        ¡Sigue explorando y cuidando tu propio cuerpo, la máquina más perfecta que existe!
+      </p>
+    </div>
+  </section>
+
+  <script>
+    // Presentación
+    const iniciar = document.getElementById("iniciar");
+    iniciar.addEventListener("click", () => {
+      document.getElementById("presentacion").style.display = "none";
+      document.getElementById("slide1").style.display = "flex";
+    });
+
+    // Navegación
+    const nextButtons = document.querySelectorAll(".next");
+    nextButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const actual = btn.parentElement;
+        const siguiente = document.getElementById(btn.dataset.next);
+        actual.style.display = "none";
+        siguiente.style.display = "flex";
+      });
+    });
+
+    // Preguntas del juego
+    const preguntas = [
+      { pregunta: "¿Qué sistema transporta sangre y oxígeno?", opciones: ["Digestivo", "Circulatorio", "Nervioso"], respuesta: "Circulatorio" },
+      { pregunta: "¿Qué sistema controla los movimientos y pensamientos?", opciones: ["Nervioso", "Óseo", "Respiratorio"], respuesta: "Nervioso" },
+      { pregunta: "¿Qué sistema transforma los alimentos en energía?", opciones: ["Digestivo", "Muscular", "Circulatorio"], respuesta: "Digestivo" },
+      { pregunta: "¿Qué tipo de células son las principales en la regeneración?", opciones: ["Neuronas", "Células madre", "Plaquetas"], respuesta: "Células madre" }
+    ];
+
+    let indice = 0;
+    const quiz = document.getElementById("quiz");
+    const siguienteBtn = document.getElementById("siguiente");
+    const resultado = document.getElementById("resultado");
+    let respondido = false;
+
+    function mostrarPregunta() {
+      const actual = preguntas[indice];
+      respondido = false;
+      let html = `<h3>${actual.pregunta}</h3>`;
+      actual.opciones.forEach(op => {
+        html += `<button class="opcion" onclick="verificar('${op}', this)">${op}</button><br>`;
+      });
+      quiz.innerHTML = html;
+      resultado.innerText = "";
+      siguienteBtn.disabled = true;
+    }
+
+    function verificar(opcion, boton) {
+      if (respondido) return;
+      respondido = true;
+      const botones = document.querySelectorAll(".opcion");
+      botones.forEach(b => b.disabled = true);
+      if (opcion === preguntas[indice].respuesta) {
+        boton.style.background = "#00ff99";
+        resultado.innerText = "Correcto ✅";
+        siguienteBtn.disabled = false;
+      } else {
+        boton.style.background = "#ff6666";
+        resultado.innerText = "Incorrecto ❌ Intenta leer con atención la información anterior.";
+        siguienteBtn.disabled = false;
+      }
+    }
+
+    siguienteBtn.addEventListener("click", () => {
+      if (!respondido) {
+        alert("Por favor, responde antes de continuar.");
+        return;
+      }
+      indice++;
+      if (indice < preguntas.length) {
+        mostrarPregunta();
+      } else {
+        document.getElementById("slide3").style.display = "none";
+        document.getElementById("final").style.display = "flex";
+      }
+    });
+
+    window.verificar = verificar;
+    mostrarPregunta();
+  </script>
+</body>
+</html>

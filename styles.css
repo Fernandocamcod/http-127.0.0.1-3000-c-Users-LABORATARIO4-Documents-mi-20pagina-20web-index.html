@@ -1,0 +1,174 @@
+/* Fuente suave y redondeada */
+body {
+  margin: 0;
+  font-family: 'Comfortaa', cursive;
+  color: #18b880;
+  background: radial-gradient(circle at center, #002a34 0%, #000f10 100%);
+  overflow-x: hidden;
+}
+
+/* PRESENTACIÓN CON EFECTO CELULAR */
+#presentacion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: url('https://cdn.pixabay.com/photo/2016/11/29/03/52/microscope-1869842_1280.jpg') center/cover no-repeat;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 30, 40, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.contenido {
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  animation: fadeIn 2s ease;
+}
+
+.titulo {
+  font-size: 3.5em;
+  color: #6affd4;
+  text-shadow: 0 0 30px #00ffcc, 0 0 60px #33ccff;
+  animation: float 3s ease-in-out infinite;
+}
+
+.sub {
+  font-size: 1.3em;
+  color: #caffea;
+  margin: 20px 0;
+}
+
+#iniciar {
+  margin-top: 30px;
+  padding: 15px 40px;
+  font-size: 20px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #00ffc6, #0077ff);
+  color: #01212b;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 25px #00ffcc;
+  transition: all 0.4s ease;
+}
+
+#iniciar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px #00ffcc;
+}
+
+/* Animaciones suaves */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* DIAPOSITIVAS */
+.slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #021a22 0%, #001519 100%);
+  text-align: center;
+  padding: 60px 40px;
+  animation: fadeIn 1.5s ease;
+  background-image: url('https://cdn.pixabay.com/photo/2020/02/14/12/09/dna-4847510_1280.jpg');
+  background-size: cover;
+  background-blend-mode: multiply;
+}
+
+.slide h1 {
+  font-size: 3em;
+  color: #78ffd6;
+  text-shadow: 0 0 25px #00ffcc;
+  margin-bottom: 20px;
+}
+
+.slide p {
+  font-size: 1.4em;
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+ul {
+  list-style: none;
+  margin: 20px 0;
+  padding: 0;
+  max-width: 600px;
+  text-align: left;
+}
+
+ul li {
+  margin: 10px 0;
+  padding-left: 15px;
+  border-left: 3px solid #00ffcc;
+  transition: transform 0.3s;
+}
+
+ul li:hover {
+  transform: translateX(10px);
+  color: #8effff;
+}
+
+/* Botones */
+button, .next {
+  margin-top: 40px;
+  padding: 15px 40px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #00ffc6, #0099ff);
+  font-size: 18px;
+  font-weight: bold;
+  color: #001820;
+  cursor: pointer;
+  box-shadow: 0 0 20px #00ffcc, 0 0 30px #33ccff;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover, .next:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px #00ffcc, 0 0 70px #33ccff;
+}
+
+/* Juego */
+#quiz h3 {
+  font-size: 1.8em;
+  color: #80c4bf;
+}
+
+#quiz button {
+  background: rgba(0, 255, 204, 0.2);
+  border: 2px solid #00ffcc;
+  color: #e3fff5;
+  margin: 10px;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 1em;
+  transition: background 0.3s, transform 0.3s;
+}
+
+#quiz button:hover {
+  background: #00ffcc;
+  color: #002a34;
+  transform: scale(1.05);
+}
+
+#resultado {
+  font-size: 1.3em;
+  margin-top: 20px;
+  font-weight: bold;
+  color: #a2ffe6;
+}
